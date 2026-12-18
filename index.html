@@ -116,7 +116,8 @@ body {
   padding: 1px;
 }
 .tabs::-webkit-scrollbar { display: none; }
-.tab {
+.tablist { display: flex; gap: 8px; flex: 0 0 auto; }
+.tab, .only-chip {
   flex: 0 0 auto;
   display: inline-flex; align-items: center; gap: 6px;
   border: 1.5px solid var(--line);
@@ -130,8 +131,8 @@ body {
   white-space: nowrap;
   font-family: inherit;
 }
-.tab:active { transform: scale(.97); }
-.tab .cnt {
+.tab:active, .only-chip:active { transform: scale(.97); }
+.tab .cnt, .only-chip .cnt {
   font-size: 12px; font-weight: 700;
   background: rgba(29,27,46,.07); color: var(--ink-2);
   border-radius: 999px; padding: 1px 7px; min-width: 22px; text-align: center;
@@ -143,6 +144,32 @@ body {
 .tab-food[aria-selected="true"] { background: var(--food); }
 .tab-landmark[aria-selected="true"] { background: var(--landmark); }
 .tab[aria-selected="true"] .cnt { background: rgba(255,255,255,.25); color: #fff; }
+.only-chip { border-style: dashed; }
+.only-chip[aria-pressed="true"] { background: var(--game); color: #fff; border-color: transparent; border-style: solid; }
+.only-chip[aria-pressed="true"] .cnt { background: rgba(255,255,255,.25); color: #fff; }
+.only-chip:disabled { opacity: .45; cursor: default; }
+.only-chip:disabled:active { transform: none; }
+.onlybar {
+  max-width: 760px; margin: 8px auto 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--game); color: #fff;
+  border-radius: 14px;
+  padding: 8px 10px 8px 14px;
+  font-size: 13.5px; font-weight: 800; line-height: 1.35;
+  box-shadow: 0 4px 14px rgba(91,79,224,.28);
+  animation: pop .2s ease both;
+}
+.onlybar[hidden] { display: none; }
+.onlybar-text b { font-size: 15px; }
+.onlybar-all {
+  flex: 0 0 auto;
+  border: 0; background: #fff; color: var(--game);
+  font: inherit; font-size: 13px; font-weight: 800;
+  padding: 8px 12px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap; font-family: inherit;
+  transition: transform .12s;
+}
+.onlybar-all:active { transform: scale(.97); }
 
 main { max-width: 760px; margin: 0 auto; padding: 14px 12px 40px; }
 .result-note {
@@ -384,12 +411,19 @@ body.sel-on footer { padding-bottom: 170px; }
 </header>
 
 <nav class="bar" aria-label="카테고리 필터">
-  <div class="tabs" role="tablist">
+  <div class="tabs">
+    <button type="button" class="only-chip" id="onlyChip" aria-pressed="false" aria-label="선택한 곳만 보기" disabled>선택한 곳만 보기 <span class="cnt" id="onlyChipCount">0</span></button>
+    <div class="tablist" role="tablist">
 <button class="tab tab-all" role="tab" aria-selected="true" data-filter="all">전체 <span class="cnt">30</span></button>
 <button class="tab tab-game" role="tab" aria-selected="false" data-filter="game">게임·애니 <span class="cnt">15</span></button>
 <button class="tab tab-onsen" role="tab" aria-selected="false" data-filter="onsen">온천 <span class="cnt">2</span></button>
 <button class="tab tab-food" role="tab" aria-selected="false" data-filter="food">현지맛집 <span class="cnt">5</span></button>
 <button class="tab tab-landmark" role="tab" aria-selected="false" data-filter="landmark">대표 명소 <span class="cnt">8</span></button>
+    </div>
+  </div>
+  <div class="onlybar" id="onlyBar" role="status" aria-live="polite" hidden>
+    <span class="onlybar-text">선택한 <b id="onlyBarCount">0</b>곳만 보고 있어요</span>
+    <button type="button" class="onlybar-all" id="onlyBarAll">전체 30곳 보기</button>
   </div>
 </nav>
 
@@ -1112,56 +1146,33 @@ body.sel-on footer { padding-bottom: 170px; }
 
 <script>
 (function () {
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-  var countEl = document.getElementById('resultCount');
-  var labels = { all: '전체', game: '게임·애니', onsen: '온천', food: '현지맛집', landmark: '대표 명소' };
-
-  function apply(filter) {
-    var shown = 0;
-    cards.forEach(function (c) {
-      var ok = (filter === 'all' || c.getAttribute('data-cat') === filter);
-      c.classList.toggle('hidden', !ok);
-      if (ok) {
-        shown++;
-        c.style.animation = 'none';
-        c.offsetHeight; /* reflow to restart the entry animation */
-        c.style.animation = '';
-      }
-    });
-    tabs.forEach(function (t) {
-      t.setAttribute('aria-selected', t.getAttribute('data-filter') === filter ? 'true' : 'false');
-    });
-    countEl.innerHTML = '<b>' + labels[filter] + ' ' + shown + '곳</b>을 보여드려요';
-    document.getElementById('empty').style.display = shown ? 'none' : 'block';
-  }
-
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      apply(t.getAttribute('data-filter'));
-      var y = document.querySelector('.bar').getBoundingClientRect().bottom;
-      if (window.scrollY > document.querySelector('.hero').offsetHeight) {
-        window.scrollTo({ top: document.querySelector('.bar').offsetTop, behavior: 'smooth' });
-      }
-    });
-  });
-})();
-</script>
-<script>
-(function () {
   var STORE_KEY = 'tokyo30_selection_v1';
   var BASE_URL = 'https://dhktjj.github.io/tokyo/';
+  var TOTAL = 30;
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab[data-filter]'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var countEl = document.getElementById('resultCount');
+  var emptyEl = document.getElementById('empty');
+  var barEl = document.querySelector('.bar');
+  var heroEl = document.querySelector('.hero');
+  var labels = { all: '전체', game: '게임·애니', onsen: '온천', food: '현지맛집', landmark: '대표 명소' };
   var inputs = {};
   cards.forEach(function (c) {
     var inp = c.querySelector('.pick-input');
     if (inp) inputs[inp.getAttribute('data-n')] = inp;
   });
+  var onlyChip = document.getElementById('onlyChip');
+  var onlyChipCount = document.getElementById('onlyChipCount');
+  var onlyBar = document.getElementById('onlyBar');
+  var onlyBarCount = document.getElementById('onlyBarCount');
+  var onlyBarAll = document.getElementById('onlyBarAll');
   var selBar = document.getElementById('selBar');
   var selCount = document.getElementById('selCount');
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
   var selected = {};
+  var activeFilter = 'all';
+  var onlySelected = false;
 
   function numbers() {
     var out = [];
@@ -1198,25 +1209,57 @@ body.sel-on footer { padding-bottom: 170px; }
         if (inputs[String(n)]) selected[n] = true;
       });
     }
+    /* 공유 링크(?sel=...)로 들어오면 선택한 곳만 보기가 기본으로 켜짐. 일반 주소는 전체 보기. */
+    onlySelected = (param !== null) && numbers().length > 0;
   }
 
   function save() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(numbers())); } catch (e) {}
   }
 
-  function syncURL() {
+  function clearSelParam() {
     try {
-      var ns = numbers();
       var url = new URL(window.location.href);
-      if (ns.length) url.searchParams.set('sel', ns.join(','));
-      else url.searchParams.delete('sel');
-      var search = url.search.split('%2C').join(',');
-      window.history.replaceState(null, '', url.pathname + search + url.hash);
+      if (url.searchParams.has('sel')) {
+        url.searchParams.delete('sel');
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
     } catch (e) {}
+  }
+
+  function applyView(restartAnim) {
+    var shown = 0;
+    cards.forEach(function (c) {
+      var n = c.getAttribute('data-n');
+      var catOk = (activeFilter === 'all' || c.getAttribute('data-cat') === activeFilter);
+      var selOk = (!onlySelected || !!selected[n]);
+      var ok = catOk && selOk;
+      var wasHidden = c.classList.contains('hidden');
+      c.classList.toggle('hidden', !ok);
+      if (ok) {
+        shown++;
+        if (restartAnim && wasHidden) {
+          c.style.animation = 'none';
+          c.offsetHeight; /* reflow to restart the entry animation */
+          c.style.animation = '';
+        }
+      }
+    });
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-selected', t.getAttribute('data-filter') === activeFilter ? 'true' : 'false');
+    });
+    if (onlySelected) {
+      var scope = activeFilter === 'all' ? '선택한 ' + shown + '곳' : labels[activeFilter] + ' 중 선택한 ' + shown + '곳';
+      countEl.innerHTML = '<b>' + scope + '</b>을 보여드려요';
+    } else {
+      countEl.innerHTML = '<b>' + labels[activeFilter] + ' ' + shown + '곳</b>을 보여드려요';
+    }
+    emptyEl.style.display = shown ? 'none' : 'block';
   }
 
   function applyToUI() {
     var ns = numbers();
+    if (onlySelected && !ns.length) onlySelected = false;
     Object.keys(inputs).forEach(function (n) {
       var on = !!selected[n];
       inputs[n].checked = on;
@@ -1224,6 +1267,11 @@ body.sel-on footer { padding-bottom: 170px; }
       if (card) card.classList.toggle('selected', on);
     });
     selCount.textContent = String(ns.length);
+    onlyChipCount.textContent = String(ns.length);
+    onlyBarCount.textContent = String(ns.length);
+    onlyChip.disabled = !ns.length;
+    onlyChip.setAttribute('aria-pressed', onlySelected ? 'true' : 'false');
+    onlyBar.hidden = !onlySelected;
     if (ns.length) {
       selBar.hidden = false;
       document.body.classList.add('sel-on');
@@ -1231,17 +1279,59 @@ body.sel-on footer { padding-bottom: 170px; }
       selBar.hidden = true;
       document.body.classList.remove('sel-on');
     }
+    applyView(true);
   }
 
+  function scrollToBar() {
+    if (window.scrollY > heroEl.offsetHeight) {
+      window.scrollTo({ top: barEl.offsetTop, behavior: 'smooth' });
+    }
+  }
+
+  /* 체크박스로 선택을 바꿀 때는 주소창을 건드리지 않는다 (URL의 ?sel= 로 보기 모드가 강제 전환되지 않도록).
+     공유용 ?sel= 주소는 카톡 공유/복사 버튼에서 selLink()로 만든다. */
   function setSelected(n, on) {
     if (on) selected[n] = true; else delete selected[n];
-    save(); applyToUI(); syncURL();
+    save();
+    applyToUI();
   }
 
   Object.keys(inputs).forEach(function (n) {
     inputs[n].addEventListener('change', function () {
       setSelected(Number(n), inputs[n].checked);
     });
+  });
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      activeFilter = t.getAttribute('data-filter');
+      applyView(true);
+      scrollToBar();
+    });
+  });
+
+  onlyChip.addEventListener('click', function () {
+    var ns = numbers();
+    if (!ns.length) {
+      showToast('먼저 카드의 체크박스로 볼 곳을 선택해 주세요');
+      return;
+    }
+    if (onlySelected) {
+      onlySelected = false;
+    } else {
+      onlySelected = true;
+      activeFilter = 'all';
+    }
+    applyToUI();
+    scrollToBar();
+  });
+
+  onlyBarAll.addEventListener('click', function () {
+    onlySelected = false;
+    activeFilter = 'all';
+    clearSelParam();
+    applyToUI();
+    scrollToBar();
   });
 
   function selLink(ns) {
@@ -1341,7 +1431,10 @@ body.sel-on footer { padding-bottom: 170px; }
 
   function resetAll() {
     selected = {};
-    save(); applyToUI(); syncURL();
+    onlySelected = false;
+    save();
+    clearSelParam();
+    applyToUI();
     showToast('선택을 초기화했어요');
   }
 
@@ -1352,7 +1445,6 @@ body.sel-on footer { padding-bottom: 170px; }
   load();
   save();
   applyToUI();
-  syncURL();
 })();
 </script>
 </body>
