@@ -1210,7 +1210,8 @@ body.sel-on footer { padding-bottom: 170px; }
       var url = new URL(window.location.href);
       if (ns.length) url.searchParams.set('sel', ns.join(','));
       else url.searchParams.delete('sel');
-      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      var search = url.search.split('%2C').join(',');
+      window.history.replaceState(null, '', url.pathname + search + url.hash);
     } catch (e) {}
   }
 
