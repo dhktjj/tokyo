@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🍜 도쿄 맛집 20곳 — 이동장소별 노포·관광 선택 가이드</title>
+<meta name="description" content="도쿄 가족여행(1/4~1/6) 5개 식사 슬롯마다 노포·현지인 2곳 + 관광·유명 2곳, 총 20곳. 해당 요일 영업시간·예산·결제 수단·구글 지도 링크를 담고, 골라서 공유 링크(?sel=)로 보낼 수 있어요.">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="도쿄 맛집 20곳 선택 가이드">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="🍜 도쿄 맛집 20곳 — 이동장소별 노포·관광 선택 가이드">
+<meta property="og:description" content="1/4 이케부쿠로 · 1/5 해리포터/시부야 · 1/6 아키하바라/도쿄역. 슬롯마다 노포·현지인과 관광·유명 중 골라 공유 링크로 보내세요.">
+<meta property="og:url" content="https://dhktjj.github.io/tokyo/food/">
+<meta property="og:image" content="https://dhktjj.github.io/tokyo/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🍜 도쿄 맛집 20곳 — 이동장소별 노포·관광 선택 가이드">
+<meta name="twitter:description" content="슬롯마다 노포·현지인 2곳 + 관광·유명 2곳, 골라서 ?sel= 링크로 공유.">
+<meta name="twitter:image" content="https://dhktjj.github.io/tokyo/img/og-cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%9C%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #f6f4ef;
+  --card: #ffffff;
+  --ink: #1d1b2e;
+  --ink-2: #4a4763;
+  --muted: #7b7890;
+  --line: #e9e5dc;
+  --local: #e2662a;
+  --local-soft: #fdeee4;
+  --tour: #5b4fe0;
+  --tour-soft: #efedff;
+  --s1: #e2662a;
+  --s2: #7c3aed;
+  --s3: #c23a78;
+  --s4: #0e9c95;
+  --s5: #2f6fdf;
+  --radius: 20px;
+  --shadow: 0 2px 6px rgba(29,27,46,.05), 0 10px 26px rgba(29,27,46,.07);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+.hero {
+  position: relative;
+  padding: 24px 16px 20px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, #ffe9d6 0%, rgba(255,233,214,0) 55%),
+    radial-gradient(110% 90% at 0% 0%, #e4e0ff 0%, rgba(228,224,255,0) 50%),
+    radial-gradient(100% 80% at 50% 100%, #d9f5f1 0%, rgba(217,245,241,0) 60%),
+    #fffdf9;
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner { max-width: 760px; margin: 0 auto; }
+.topnav { display: flex; justify-content: flex-start; margin-bottom: 12px; }
+.guide-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  text-decoration: none; color: var(--ink-2); font-size: 12.5px; font-weight: 800;
+  background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.03);
+}
+.guide-link:active { transform: scale(.98); }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 700; letter-spacing: .02em;
+  color: var(--local); background: rgba(226,102,42,.10);
+  padding: 4px 10px; border-radius: 999px;
+}
+.hero h1 {
+  margin: 10px 0 8px;
+  font-size: clamp(24px, 6.4vw, 34px);
+  line-height: 1.22;
+  letter-spacing: -.03em;
+  font-weight: 800;
+}
+.hero h1 .hl-l { color: var(--local); }
+.hero h1 .hl-t { color: var(--tour); }
+.hero p.lead {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 14px;
+  max-width: 560px;
+}
+.stat-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.stat {
+  display: inline-flex; align-items: baseline; gap: 5px;
+  background: #fff; border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 12px; font-size: 12.5px; color: var(--ink-2); font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0,0,0,.03);
+}
+.stat b { font-size: 14px; color: var(--ink); }
+.stat .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; align-self: center; }
+.dot-l { background: var(--local); } .dot-t { background: var(--tour); }
+
+/* Sticky filter bar */
+.bar {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(246,244,239,.94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 12px 9px;
+}
+.tabs, .chips {
+  max-width: 760px; margin: 0 auto;
+  display: flex; gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 1px;
+}
+.tabs::-webkit-scrollbar, .chips::-webkit-scrollbar { display: none; }
+.chips { margin-top: 7px; }
+.tab, .style-chip {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink-2);
+  font: inherit; font-size: 13.5px; font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .18s, color .18s, border-color .18s, transform .12s;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.tab:active, .style-chip:active { transform: scale(.97); }
+.tab .cnt, .style-chip .cnt {
+  font-size: 12px; font-weight: 700;
+  background: rgba(29,27,46,.07); color: var(--ink-2);
+  border-radius: 999px; padding: 1px 7px; min-width: 22px; text-align: center;
+}
+.tab[aria-selected="true"] { color: #fff; border-color: transparent; background: var(--ink); }
+.tab-s1[aria-selected="true"] { background: var(--s1); }
+.tab-s2[aria-selected="true"] { background: var(--s2); }
+.tab-s3[aria-selected="true"] { background: var(--s3); }
+.tab-s4[aria-selected="true"] { background: var(--s4); }
+.tab-s5[aria-selected="true"] { background: var(--s5); }
+.tab[aria-selected="true"] .cnt,
+.style-chip[aria-pressed="true"] .cnt { background: rgba(255,255,255,.25); color: #fff; }
+.style-chip-local[aria-pressed="true"] { background: var(--local); color: #fff; border-color: transparent; }
+.style-chip-tour[aria-pressed="true"] { background: var(--tour); color: #fff; border-color: transparent; }
+.style-chip-all[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: transparent; }
+.style-chip { border-style: dashed; }
+.style-chip[aria-pressed="true"] { border-style: solid; }
+
+/* Shared banner */
+.sharedbar {
+  max-width: 760px; margin: 8px auto 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: #0e9c95; color: #fff;
+  border-radius: 14px;
+  padding: 8px 10px 8px 14px;
+  font-size: 13.5px; font-weight: 800; line-height: 1.35;
+  box-shadow: 0 4px 14px rgba(14,156,149,.28);
+  animation: pop .2s ease both;
+}
+.sharedbar[hidden] { display: none; }
+.sharedbar-text b { font-size: 15px; }
+.sharedbar-all {
+  flex: 0 0 auto;
+  border: 0; background: #fff; color: #0b7f79;
+  font: inherit; font-size: 13px; font-weight: 800;
+  padding: 8px 12px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap; font-family: inherit;
+  transition: transform .12s;
+}
+.sharedbar-all:active { transform: scale(.97); }
+
+main { max-width: 760px; margin: 0 auto; padding: 14px 12px 40px; }
+.result-note {
+  margin: 2px 4px 12px;
+  font-size: 12.5px; color: var(--muted);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.result-note b { color: var(--ink-2); }
+.grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 640px) {
+  .grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+  main { padding-left: 18px; padding-right: 18px; }
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  border: 1px solid rgba(29,27,46,.05);
+  animation: pop .26s ease both;
+  transition: box-shadow .18s, border-color .18s;
+}
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.card.hidden { display: none; }
+.sty-local { --accent: var(--local); --accent-soft: var(--local-soft); }
+.sty-tour { --accent: var(--tour); --accent-soft: var(--tour-soft); }
+
+.card-media { position: relative; aspect-ratio: 4 / 3; background: #e8e4dc; overflow: hidden; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.card-media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 70%, rgba(0,0,0,.18) 100%);
+  pointer-events: none;
+}
+.slot-badge {
+  position: absolute; top: 12px; right: 12px; z-index: 1;
+  color: #fff; font-size: 12px; font-weight: 800;
+  padding: 5px 10px; border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
+.slot-s1 .slot-badge { background: var(--s1); }
+.slot-s2 .slot-badge { background: var(--s2); }
+.slot-s3 .slot-badge { background: var(--s3); }
+.slot-s4 .slot-badge { background: var(--s4); }
+.slot-s5 .slot-badge { background: var(--s5); }
+
+.card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; transition: background-color .18s; }
+.title-row { display: flex; align-items: center; gap: 6px; }
+.style-pill {
+  display: inline-flex; align-items: center;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .02em;
+  color: #fff; background: var(--accent);
+  padding: 3px 9px; border-radius: 999px;
+}
+.card-title { margin: 0; font-size: 18px; line-height: 1.32; letter-spacing: -.02em; font-weight: 800; }
+.card-title .jp { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+.card-meta { display: flex; flex-direction: column; gap: 4px; }
+.meta-row { display: flex; align-items: flex-start; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.meta-row .ico { flex: 0 0 auto; margin-top: 2px; display: inline-flex; color: var(--accent); }
+.meta-k { flex: 0 0 auto; font-weight: 700; color: var(--muted); font-size: 12px; margin-top: 1px; letter-spacing: .02em; }
+.meta-v { font-weight: 600; }
+
+.tagline { margin: 2px 0 0; font-weight: 800; font-size: 14.5px; line-height: 1.4; letter-spacing: -.01em; color: var(--accent); }
+.desc { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.62; }
+
+.rec-block {
+  display: flex; gap: 8px; align-items: flex-start;
+  border-radius: 12px; padding: 9px 11px; font-size: 13.5px; line-height: 1.45;
+  background: var(--accent-soft);
+}
+.rec-label {
+  flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: #fff;
+  padding: 2px 7px; border-radius: 999px; margin-top: 1px; letter-spacing: .02em;
+  background: var(--accent);
+}
+.rec-text { font-weight: 700; color: var(--ink); }
+
+.tip-block { display: flex; flex-direction: column; gap: 5px; }
+.block-label { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: .04em; }
+.tip-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tip-chip {
+  font-size: 12.5px; font-weight: 700; color: var(--ink-2);
+  background: #f4f2ec; border: 1px solid var(--line);
+  padding: 4px 10px; border-radius: 999px;
+}
+
+.map-btn {
+  margin-top: auto; padding-top: 5px;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  text-decoration: none;
+  font-weight: 800; font-size: 14.5px;
+  color: #fff; border-radius: 14px;
+  padding: 12px 14px;
+  background: var(--ink);
+  transition: transform .12s, opacity .15s;
+}
+.map-btn:active { transform: scale(.985); opacity: .9; }
+.map-btn svg { flex: 0 0 auto; }
+.map-btn .arr { margin-left: 2px; }
+
+footer {
+  max-width: 760px; margin: 0 auto; padding: 0 16px 36px;
+  color: var(--muted); font-size: 12.5px; text-align: center; line-height: 1.7;
+}
+footer .top {
+  display: inline-block; margin-bottom: 14px;
+  color: var(--ink-2); font-weight: 700; text-decoration: none;
+  border: 1px solid var(--line); background: #fff; padding: 7px 14px; border-radius: 999px;
+}
+.empty { display: none; text-align: center; color: var(--muted); padding: 40px 0; }
+
+/* Selection */
+.card.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2.5px var(--accent), 0 12px 28px rgba(29,27,46,.14);
+}
+.card.selected .card-body { background-color: var(--accent-soft); }
+
+.pick {
+  position: absolute; top: 10px; left: 10px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 44px; padding: 5px 12px 5px 5px;
+  border-radius: 999px;
+  background: rgba(20,18,34,.74);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .04em;
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+  transition: background-color .15s;
+}
+.pick-input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; pointer-events: none; }
+.pick-box {
+  width: 34px; height: 34px; border-radius: 10px; flex: 0 0 auto;
+  border: 2px solid rgba(255,255,255,.9);
+  background: rgba(255,255,255,.16);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #fff;
+  transition: background-color .15s, border-color .15s;
+}
+.pick-box svg { opacity: 0; transform: scale(.55); transition: opacity .12s, transform .12s; }
+.pick-input:checked + .pick-box { background: var(--accent); border-color: #fff; }
+.pick-input:checked + .pick-box svg { opacity: 1; transform: none; }
+.pick-input:focus-visible + .pick-box { outline: 3px solid #fff; outline-offset: 2px; }
+.card.selected .pick { background: var(--accent); }
+.card.selected .pick-box { background: #fff; border-color: #fff; color: var(--accent); }
+.pick-num { white-space: nowrap; }
+
+body.sel-on main { padding-bottom: 190px; }
+body.sel-on footer { padding-bottom: 150px; }
+
+.selbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  background: rgba(255,253,249,.96);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 24px rgba(29,27,46,.12);
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  animation: slideUp .22s ease both;
+}
+.selbar[hidden] { display: none; }
+@keyframes slideUp { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+.selbar-inner { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.selbar-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.selbar-count { font-size: 14px; font-weight: 800; color: var(--ink); }
+.selbar-count b { color: var(--local); font-size: 17px; }
+.sel-reset {
+  border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+  font: inherit; font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+}
+.sel-reset:active { transform: scale(.97); }
+.selbar-actions { display: flex; gap: 8px; }
+.sel-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 14px; padding: 12px 8px;
+  font: inherit; font-weight: 800; font-size: clamp(12px, 3.4vw, 14px); line-height: 1.2;
+  cursor: pointer; white-space: nowrap;
+  transition: transform .12s, opacity .15s;
+}
+.sel-btn:active { transform: scale(.98); }
+.sel-share { flex: 0 0 auto; background: #FEE500; color: #191600; padding-left: 12px; padding-right: 12px; }
+.sel-copy { flex: 1 1 0; background: var(--ink); color: #fff; }
+@media (min-width: 640px) {
+  .selbar-actions { justify-content: flex-end; }
+  .sel-share { flex: 0 1 180px; }
+  .sel-copy { flex: 0 1 320px; }
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(138px + env(safe-area-inset-bottom)); z-index: 60;
+  transform: translate(-50%, 8px);
+  max-width: calc(100vw - 32px); text-align: center;
+  background: rgba(20,18,34,.93); color: #fff;
+  font-size: 13.5px; font-weight: 700; line-height: 1.4;
+  padding: 10px 16px; border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.25);
+  opacity: 0; pointer-events: none;
+  transition: opacity .18s, transform .18s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="topnav">
+      <a class="guide-link" href="../"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>관광지 30곳 선택 페이지로</span></a>
+    </div>
+    <span class="eyebrow">🍜 TOKYO FOOD 20</span>
+    <h1>도쿄 맛집 20곳<br><span class="hl-l">노포·현지인</span> vs <span class="hl-t">관광·유명</span>, 골라서 공유</h1>
+    <p class="lead">1/4 저녁부터 1/6 저녁까지 5개 식사 슬롯마다 4곳씩. 해당 요일 영업시간·예산·결제 수단을 확인해 두었어요. 카드를 눌러 고르고 링크로 보내세요.</p>
+    <div class="stat-row">
+      <span class="stat"><span class="dot dot-l"></span><b>노포·현지인</b> 10곳</span>
+      <span class="stat"><span class="dot dot-t"></span><b>관광·유명</b> 10곳</span>
+      <span class="stat"><b>식사 슬롯</b> 5개</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="맛집 필터">
+  <div class="tabs" role="tablist" aria-label="식사 슬롯">
+    <button class="tab tab-all" type="button" role="tab" aria-selected="true" data-slot-filter="all">전체 <span class="cnt">20</span></button>
+<button class="tab tab-s1" type="button" role="tab" aria-selected="false" data-slot-filter="s1">1/4 저녁·이케부쿠로 <span class="cnt">4</span></button>
+<button class="tab tab-s2" type="button" role="tab" aria-selected="false" data-slot-filter="s2">1/5 점심·해리포터 <span class="cnt">4</span></button>
+<button class="tab tab-s3" type="button" role="tab" aria-selected="false" data-slot-filter="s3">1/5 저녁·시부야 <span class="cnt">4</span></button>
+<button class="tab tab-s4" type="button" role="tab" aria-selected="false" data-slot-filter="s4">1/6 점심·아키하바라 <span class="cnt">4</span></button>
+<button class="tab tab-s5" type="button" role="tab" aria-selected="false" data-slot-filter="s5">1/6 저녁·도쿄역 <span class="cnt">4</span></button>
+  </div>
+  <div class="chips" role="group" aria-label="스타일">
+    <button class="style-chip style-chip-all" type="button" aria-pressed="true" data-style-filter="all">스타일 전체 <span class="cnt">20</span></button>
+<button class="style-chip style-chip-local" type="button" aria-pressed="false" data-style-filter="local">노포·현지인 <span class="cnt">10</span></button>
+<button class="style-chip style-chip-tour" type="button" aria-pressed="false" data-style-filter="tour">관광·유명 <span class="cnt">10</span></button>
+  </div>
+  <div class="sharedbar" id="sharedBar" role="status" aria-live="polite" hidden>
+    <span class="sharedbar-text">공유받은 선택 <b id="sharedCount">0</b>곳을 보고 있어요</span>
+    <button type="button" class="sharedbar-all" id="sharedAll">전체 다시 보기</button>
+  </div>
+</nav>
+
+<main>
+  <div class="result-note"><span id="resultCount"><b>전체 20곳</b>을 보여드려요</span><span>왼쪽 체크박스로 후보를 선택해 보세요</span></div>
+  <div class="grid" id="grid">
+
+    <article class="card sty-local slot-s1" data-n="1" data-slot="s1" data-style="local" data-short="키친ABC" data-slot-label="1/4 저녁 · 이케부쿠로" data-style-short="노포">
+      <div class="card-media">
+        <img src="./img/food_01_kitchenabc.jpg" alt="키친ABC (キッチンABC 池袋東口店)" width="640" height="480" decoding="async" fetchpriority="high">
+        <label class="pick" for="pick-1">
+          <input type="checkbox" class="pick-input" id="pick-1" data-n="1" aria-label="1번 키친ABC 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.01</span>
+        </label>
+        <span class="slot-badge">1/4 저녁 · 이케부쿠로</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">노포·현지인</span>
+        </div>
+        <h3 class="card-title">키친ABC <span class="jp">キッチンABC 池袋東口店</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">이케부쿠로역 동쪽 출구 도보 6분 (南池袋2-16-2)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/4(월) 11:00~22:00 (L.O. 21:30) · 연중무휴(연말연시 제외)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">1인 ~1,500엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">현금만 (카드·IC·QR 불가)</span></div></div>
+        <p class="tagline">1969년 창업 · 이케부쿠로 洋食 노포, 오리엔탈라이스 &amp; 흑카레</p>
+        <p class="desc">1969년(쇼와 44년) 문을 연 이케부쿠로 동쪽 출구의 노포 洋食屋. 간장·마늘 향이 도는 돼지고기와 부추를 밥 위에 올리고 노른자를 떨어뜨린 명물 &#x27;오리엔탈라이스&#x27;와 칠흑 같은 &#x27;흑카레&#x27;가 트레이드마크예요. 洋食 百名店에도 뽑힌 집으로, 큰 접시 한 상이 가성비 좋은 한 끼가 돼요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">오리엔탈라이스&amp;흑카레 하프하프 1,000엔 / 오리엔탈라이스 850엔~</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">현금만</span><span class="tip-chip">1969년 창업</span><span class="tip-chip">호텔→역 가는 길</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3ABC+%E6%B1%A0%E8%A2%8B%E6%9D%B1%E5%8F%A3%E5%BA%97" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-local slot-s1" data-n="2" data-slot="s1" data-style="local" data-short="清水屋" data-slot-label="1/4 저녁 · 이케부쿠로" data-style-short="노포">
+      <div class="card-media">
+        <img src="./img/food_02_shimizuya.jpg" alt="清水屋 (돈까스) (清水屋)" width="640" height="480" decoding="async" fetchpriority="high">
+        <label class="pick" for="pick-2">
+          <input type="checkbox" class="pick-input" id="pick-2" data-n="2" aria-label="2번 清水屋 (돈까스) 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.02</span>
+        </label>
+        <span class="slot-badge">1/4 저녁 · 이케부쿠로</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">노포·현지인</span>
+        </div>
+        <h3 class="card-title">清水屋 (돈까스) <span class="jp">清水屋</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">이케부쿠로역 동쪽 출구 도보 4분 (東池袋1-8-7 東靖ビル 2F)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/4(월) 11:00~20:00 (L.O. 19:30) · 일요일 휴무</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">1,000~2,000엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">현금만</span></div></div>
+        <p class="tagline">반세기 가족 운영 とんかつ · 두툼한 로스카츠와 산처럼 쌓인 양배추</p>
+        <p class="desc">이케부쿠로역 동쪽 출구, 1층에 후지소바가 있는 빌딩 2층의 반세기 역사 가족 운영 돈까스집. 주문 후 저온 기름에 천천히 튀겨낸 두툼한 로스카츠가 양배추 산과 함께 나와요. 피리피리한 특제 소스가 감칠맛을 살려 주고 카운터·테이블이 있어 셋이 앉기 무난해요. 일요일 휴무라 1/4(월)이 기회예요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">상로스카츠 정식 1,330엔 / 로스카츠 정식 / 히레카츠</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">현금만</span><span class="tip-chip">L.O. 19:30 — 일찍</span><span class="tip-chip">2층(계단)</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B8%85%E6%B0%B4%E5%B1%8B+%E6%B1%A0%E8%A2%8B+%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-tour slot-s1" data-n="3" data-slot="s1" data-style="tour" data-short="무적가" data-slot-label="1/4 저녁 · 이케부쿠로" data-style-short="관광">
+      <div class="card-media">
+        <img src="./img/food_03_mutekiya.jpg" alt="무적가 (무테키야) (麺創房 無敵家)" width="640" height="480" decoding="async" fetchpriority="high">
+        <label class="pick" for="pick-3">
+          <input type="checkbox" class="pick-input" id="pick-3" data-n="3" aria-label="3번 무적가 (무테키야) 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.03</span>
+        </label>
+        <span class="slot-badge">1/4 저녁 · 이케부쿠로</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">관광·유명</span>
+        </div>
+        <h3 class="card-title">무적가 (무테키야) <span class="jp">麺創房 無敵家</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">이케부쿠로역 동쪽 출구 도보 2~3분 (南池袋1-17-1)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/4(월) 10:30~다음 날 4:00 · 12/31~1/3 휴무(1/4부터 영업)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">800~1,100엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">현금만</span></div></div>
+        <p class="tagline">이케부쿠로 대표 라멘 · 관광객도 줄 서는 돈코츠쇼유 명물</p>
+        <p class="desc">등심 지방을 듬뿍 올린 진한 돈코츠쇼유 &#x27;본마루멘&#x27;이 대표 메뉴인 이케부쿠로 최고의 행렬점. 카운터 17석뿐인 작은 가게라 일행이 나란히 앉지 못할 수 있고, 유모차·큰 캐리어는 들일 수 없어요. 테이블이 없으니 셋이 마주 앉아 먹고 싶다면 다른 곳이 나을 수 있어요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">본마루멘 800엔~ / 혼토로 특마루멘 1,030엔 / 니쿠타마멘</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">현금만</span><span class="tip-chip">카운터 17석·테이블 없음</span><span class="tip-chip">웨이팅 있음</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%84%A1%E6%95%B5%E5%AE%B6+%E6%B1%A0%E8%A2%8B" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-tour slot-s1" data-n="4" data-slot="s1" data-style="tour" data-short="일란 池袋" data-slot-label="1/4 저녁 · 이케부쿠로" data-style-short="관광">
+      <div class="card-media">
+        <img src="./img/food_04_ichiran.jpg" alt="一蘭 池袋점 (一蘭 池袋店)" width="640" height="480" decoding="async" fetchpriority="high">
+        <label class="pick" for="pick-4">
+          <input type="checkbox" class="pick-input" id="pick-4" data-n="4" aria-label="4번 一蘭 池袋점 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.04</span>
+        </label>
+        <span class="slot-badge">1/4 저녁 · 이케부쿠로</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">관광·유명</span>
+        </div>
+        <h3 class="card-title">一蘭 池袋점 <span class="jp">一蘭 池袋店</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">이케부쿠로역 동쪽 출구 도보 5분 (東池袋1-39-11)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/4(월) 9:30~22:45 (L.O. 22:30) · 연중무휴</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">1,000~1,500엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">카드·IC·QR 가능 (현금 OK)</span></div></div>
+        <p class="tagline">취향 오더로 먹는 돈코츠 라멘 · 아이 동반 환영, 좌석 22석</p>
+        <p class="desc">주문서에 맛의 농도·진하기·마늘·파·차슈 유무를 골라 먹는 돈코츠 라멘. &#x27;미각집중 카운터&#x27;라 칸막이 자리에서 각자 먹는 방식이지만 아이 동반 OK이고, 어린이용 라멘(6~22시 제공)과 식기도 준비돼 있어요. 이케부쿠로역에서 도보 5분. 22시 이후에는 미성년자 입점이 제한돼요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">천연돈코츠라멘 1,180엔 / 가에다마 210엔 / 반숙염란 160엔</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">카드·IC·QR 가능</span><span class="tip-chip">22시 이후 미성년자 입점 제한</span><span class="tip-chip">연중무휴</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%80%E8%98%AD+%E6%B1%A0%E8%A2%8B%E5%BA%97" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-tour slot-s2" data-n="5" data-slot="s2" data-style="tour" data-short="푸드홀" data-slot-label="1/5 점심 · 해리포터" data-style-short="관광">
+      <div class="card-media">
+        <img src="./img/food_05_foodhall.jpg" alt="스튜디오 푸드홀 (대연회장) (フードホール)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-5">
+          <input type="checkbox" class="pick-input" id="pick-5" data-n="5" aria-label="5번 스튜디오 푸드홀 (대연회장) 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.05</span>
+        </label>
+        <span class="slot-badge">1/5 점심 · 해리포터</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">관광·유명</span>
+        </div>
+        <h3 class="card-title">스튜디오 푸드홀 (대연회장) <span class="jp">フードホール</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">해리포터 스튜디오 안 (로비 옆 · 투어 전후)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/5(화) 스튜디오 오픈~클로즈 (L.O. 클로즈 1시간 전)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">1,500~3,200엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">카드·전자머니·QR 가능</span></div></div>
+        <p class="tagline">호그와트 대연회장을 옮긴 공간 · &#x27;9¾번 승강장&#x27; 올데이 브렉퍼스트</p>
+        <p class="desc">해리포터 스튜디오 입구 쪽, 호그와트 대연회장을 이미지한 대형 홀. &#x27;9와 3/4번 승강장 올데이 브렉퍼스트(2,300엔)&#x27;와 &#x27;호그와트 디럭스 밀(3,200엔)&#x27;, 셰퍼드파이·피시앤칩스 같은 영국풍 메뉴가 있어요. 좌석 예약은 불가(선착순)이고, 입장권(당일 유효)이 있어야 이용할 수 있어요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">9¾번 승강장 올데이 브렉퍼스트 2,300엔 / 호그와트 디럭스 밀 3,200엔</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">입장권 필요</span><span class="tip-chip">좌석 예약 불가(선착순)</span><span class="tip-chip">투어 전후 이용</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AF%E3%83%BC%E3%83%8A%E3%83%BC+%E3%83%96%E3%83%A9%E3%82%B6%E3%83%BC%E3%82%B9+%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%AA%E3%83%84%E3%82%A2%E3%83%BC%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-tour slot-s2" data-n="6" data-slot="s2" data-style="tour" data-short="백롯 카페" data-slot-label="1/5 점심 · 해리포터" data-style-short="관광">
+      <div class="card-media">
+        <img src="./img/food_06_backlot.jpg" alt="백롯 카페 (투어 중간) (バックロットカフェ)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-6">
+          <input type="checkbox" class="pick-input" id="pick-6" data-n="6" aria-label="6번 백롯 카페 (투어 중간) 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.06</span>
+        </label>
+        <span class="slot-badge">1/5 점심 · 해리포터</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">관광·유명</span>
+        </div>
+        <h3 class="card-title">백롯 카페 (투어 중간) <span class="jp">バックロットカフェ</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">스튜디오 투어 중간 지점 (투어 중에만 접근 가능)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/5(화) 오픈 1.5시간 후~클로즈 1시간 전 (L.O. 1.5시간 전)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">1,300~3,200엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">카드·전자머니·QR 가능</span></div></div>
+        <p class="tagline">투어 중간에 들르는 메인 카페 · 4개 기숙사 플레이트</p>
+        <p class="desc">투어 중간 지점에 있어 여기서 점심을 해결하는 코스가 자연스러워요. 그리핀도르(로스트비프 3,200엔)·슬리데린·후플푸프·래번클로 4개 기숙사 테마 플레이트가 대표 메뉴예요. 11:30~14:00이 가장 붐비니 조금 이르거나 늦게 움직이면 좋아요. 앞쪽(투어 전·후)에서는 다시 들어올 수 없어요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">그리핀도르 플레이트 3,200엔 / 4기숙사 플레이트 2,800~2,900엔 / 헤드위그 케이크 1,600엔</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">입장권 필요</span><span class="tip-chip">투어 중간에만 접근</span><span class="tip-chip">예약 불가·선착순</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%90%E3%83%83%E3%82%AF%E3%83%AD%E3%83%83%E3%83%88%E3%82%AB%E3%83%95%E3%82%A7+%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%AA%E3%83%84%E3%82%A2%E3%83%BC%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-local slot-s2" data-n="7" data-slot="s2" data-style="local" data-short="토시마엔 다키" data-slot-label="1/5 점심 · 해리포터" data-style-short="노포">
+      <div class="card-media">
+        <img src="./img/food_07_taki.jpg" alt="토시마엔 다키 (としまえん 多喜)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-7">
+          <input type="checkbox" class="pick-input" id="pick-7" data-n="7" aria-label="7번 토시마엔 다키 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.07</span>
+        </label>
+        <span class="slot-badge">1/5 점심 · 해리포터</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">노포·현지인</span>
+        </div>
+        <h3 class="card-title">토시마엔 다키 <span class="jp">としまえん 多喜</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">토시마엔역 도보 2분 (練馬4-18-14 · 庭の湯 앞)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/5(화) 11:30~14:30 (L.O. 14:00) / 17:00~23:00 · 목요일 휴무</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">1,000~1,500엔 (런치)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">카드·IC·QR 가능</span></div></div>
+        <p class="tagline">토시마엔역 앞 현지인 食堂 · &#x27;네리코레&#x27; 인정 스파이스 카레</p>
+        <p class="desc">2014년 문을 연 토시마엔역 앞의 동네 和食食堂. 낮에는 반찬까지 챙긴 수제 정식, 밤에는 사케와 안주를 내요. 특제 스파이스 카레(1,480엔)·다키동(1,780엔)·유린지 정식(1,380엔)이 인기예요. 전석 금연이고 아이 동반 손님도 많으며, 홋페퍼로 자리 예약도 돼요. 투어 전후로 들르기 좋은 위치예요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">특제 스파이스 카레 1,480엔 / 유린지 정식 1,380엔 / 다키동 1,780엔</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">카드·IC·QR 가능</span><span class="tip-chip">전석 금연·아이 동반 OK</span><span class="tip-chip">예약 가능(홋페퍼)</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A8%E3%81%97%E3%81%BE%E3%81%88%E3%82%93+%E5%A4%9A%E5%96%9C" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-local slot-s2" data-n="8" data-slot="s2" data-style="local" data-short="소고냥" data-slot-label="1/5 점심 · 해리포터" data-style-short="노포">
+      <div class="card-media">
+        <img src="./img/food_08_shokunyan.jpg" alt="小姑娘 (쇼쿠냥) (中華菜館 小姑娘)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-8">
+          <input type="checkbox" class="pick-input" id="pick-8" data-n="8" aria-label="8번 小姑娘 (쇼쿠냥) 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.08</span>
+        </label>
+        <span class="slot-badge">1/5 점심 · 해리포터</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">노포·현지인</span>
+        </div>
+        <h3 class="card-title">小姑娘 (쇼쿠냥) <span class="jp">中華菜館 小姑娘</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">네리마역 남쪽 출구 도보 3분 (豊玉北5-20-10) · 토시마엔역에서 1정거장</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/5(화) 11:30~14:30 (L.O. 13:45) / 17:00~22:00 (L.O. 21:20) · 수요일 휴무</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">1,000~2,000엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">카드 불가 · 현금/PayPay</span></div></div>
+        <p class="tagline">1958년 창업 町中華 · 손반죽 군만두와 야채 듬뿍 야키소바</p>
+        <p class="desc">1958년(쇼와 33년) 창업해 네리마 사람들이 사랑해 온 老舗 町中華. 손반죽 피에 팔각 향이 도는 군만두(500엔)가 간판이고, 시원한 향의 니라 야키소바(930엔)·가라아게(800엔)도 인기예요. 최근 세련되게 단장해 깨끗하고, 토시마엔역에서 세이부선으로 한 정거장이에요. 수요일 휴무라 1/5(화)이 기회예요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">수제 군만두 500엔 / 니라 야키소바 930엔 / 가라아게 800엔</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">카드 불가(현금·PayPay)</span><span class="tip-chip">수요일 휴무 → 화요일 영업</span><span class="tip-chip">네리마역 남쪽 출구 3분</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E8%8F%AF%E8%8F%9C%E9%A4%A8+%E5%B0%8F%E5%A7%91%E5%A8%98+%E7%B7%B4%E9%A6%AC" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-local slot-s3" data-n="9" data-slot="s3" data-style="local" data-short="희락" data-slot-label="1/5 저녁 · 시부야" data-style-short="노포">
+      <div class="card-media">
+        <img src="./img/food_09_kiraku.jpg" alt="喜楽 (키라쿠) (中華麺店 喜楽)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-9">
+          <input type="checkbox" class="pick-input" id="pick-9" data-n="9" aria-label="9번 喜楽 (키라쿠) 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.09</span>
+        </label>
+        <span class="slot-badge">1/5 저녁 · 시부야</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">노포·현지인</span>
+        </div>
+        <h3 class="card-title">喜楽 (키라쿠) <span class="jp">中華麺店 喜楽</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">시부야역 하치코 출구 도보 7분 · 百軒店 (道玄坂2-17-6)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/5(화) 11:30~20:30 · 수요일 휴무</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">~1,000엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">현금만</span></div></div>
+        <p class="tagline">1952년 창업 · 시부야 百軒店의 노포 중화소바</p>
+        <p class="desc">1952년 창업해 70년 넘게 자리를 지킨 시부야 百軒店의 노포 라멘집. 타래기름에 볶은 파 향의 국물에 굵고 탄력 있는 면, 넉넉한 숙주·차슈·삶은 계란이 들어간 &#x27;모야시멘&#x27;이 대표 메뉴예요. 2층 테이블석도 있어 셋이 앉기 괜찮고, 늘 줄이 있는 인기점이에요. 수요일 휴무라 1/5(화)이 기회예요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">모야시멘 850엔 / 차슈멘 / 완탕면</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">현금만</span><span class="tip-chip">수요일 휴무 → 화요일 영업</span><span class="tip-chip">2층 테이블석 있음</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E8%8F%AF%E9%BA%BA%E5%BA%97+%E5%96%9C%E6%A5%BD+%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-local slot-s3" data-n="10" data-slot="s3" data-style="local" data-short="토리카츠" data-slot-label="1/5 저녁 · 시부야" data-style-short="노포">
+      <div class="card-media">
+        <img src="./img/food_10_torikatsu.jpg" alt="토리카츠 CHICKEN (とりかつ CHICKEN)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-10">
+          <input type="checkbox" class="pick-input" id="pick-10" data-n="10" aria-label="10번 토리카츠 CHICKEN 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.10</span>
+        </label>
+        <span class="slot-badge">1/5 저녁 · 시부야</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">노포·현지인</span>
+        </div>
+        <h3 class="card-title">토리카츠 CHICKEN <span class="jp">とりかつ CHICKEN</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">시부야역 도보 6분 · 道玄坂 百軒店 (道玄坂2-16-19 都路ビル 2F)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/5(화) 11:00~20:00 · 일요일 휴무</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">950~1,200엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">현금만</span></div></div>
+        <p class="tagline">1977년 창업 · 튀김을 골라 담는 쇼와 감성 정식</p>
+        <p class="desc">1977년에 문을 연 百軒店의 튀김 정식집. 돈카츠·토리카츠·햄카츠·고로케·메밀(메로) 등 10여 가지 튀김 중 좋아하는 것을 2~4개 골라 정식이 돼요(2품 950엔~). &#x27;토리카츠+햄카츠+고로케&#x27; 인기 정식이 늘 1순위예요. 카운터 중심의 작은 가게라 셋이 함께라면 시간을 조금 비켜 가는 게 좋아요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">인기 정식(토리카츠·햄카츠·고로케) 950엔~ / 2품 정식 950엔~</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">현금만</span><span class="tip-chip">일요일 휴무 → 화요일 영업</span><span class="tip-chip">카운터 중심의 작은 가게</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A8%E3%82%8A%E3%81%8B%E3%81%A4+CHICKEN+%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-tour slot-s3" data-n="11" data-slot="s3" data-style="tour" data-short="이쿠시카" data-slot-label="1/5 저녁 · 시부야" data-style-short="관광">
+      <div class="card-media">
+        <img src="./img/food_11_ikushika.jpg" alt="뚝배기밥 이쿠시카 (PARCO B1F) (土鍋ご飯 いくしか 渋谷)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-11">
+          <input type="checkbox" class="pick-input" id="pick-11" data-n="11" aria-label="11번 뚝배기밥 이쿠시카 (PARCO B1F) 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.11</span>
+        </label>
+        <span class="slot-badge">1/5 저녁 · 시부야</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">관광·유명</span>
+        </div>
+        <h3 class="card-title">뚝배기밥 이쿠시카 (PARCO B1F) <span class="jp">土鍋ご飯 いくしか 渋谷</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">시부야 PARCO B1F (宇田川町15-1) · 시부야역 도보 5분</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/5(화) 11:30~17:00 (L.O. 16:30) / 18:00~22:00 (L.O. 21:30) · PARCO 휴관일 휴</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">1,500~2,500엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">카드·IC·QR 가능</span></div></div>
+        <p class="tagline">PARCO B1F · 뚝배기 갓 지은 밥(리필 무료)과 반찬 정식</p>
+        <p class="desc">후쿠시마산 쌀을 곤부와 함께 뚝배기(도나베)에 지어 오히쓰에 담아 내는 밥집 정식. 갓 지은 밥은 리필이 무료라, PARCO 6F 닌텐도 도쿄·점프샵을 본 뒤 같은 건물 지하로 내려와 저녁 먹기 좋아요. 좌석이 21석이라 웨이팅이 있을 수 있고 예약은 안 돼요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">돼지고기 가쿠니 정식 1,600엔 / 연어·이쿠라 1,700엔 / 가라아게 1,200엔</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">카드·IC·QR 가능</span><span class="tip-chip">예약 불가·21석</span><span class="tip-chip">닌텐도 도쿄와 같은 건물</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9C%9F%E9%8D%8B%E3%81%94%E9%A3%AF+%E3%81%84%E3%81%8F%E3%81%97%E3%81%8B+%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-tour slot-s3" data-n="12" data-slot="s3" data-style="tour" data-short="ちいかわ라멘 부타" data-slot-label="1/5 저녁 · 시부야" data-style-short="관광">
+      <div class="card-media">
+        <img src="./img/food_12_chiikawa.jpg" alt="ちいかわ라멘 豚 渋谷PARCO (ちいかわラーメン 豚 渋谷PARCO店)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-12">
+          <input type="checkbox" class="pick-input" id="pick-12" data-n="12" aria-label="12번 ちいかわ라멘 豚 渋谷PARCO 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.12</span>
+        </label>
+        <span class="slot-badge">1/5 저녁 · 시부야</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">관광·유명</span>
+        </div>
+        <h3 class="card-title">ちいかわ라멘 豚 渋谷PARCO <span class="jp">ちいかわラーメン 豚 渋谷PARCO店</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">시부야 PARCO B1F CHAOS KITCHEN 안</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/5(화) 11:00~22:00 (최종 입장 21:20) · PARCO 휴관일 휴</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">1,540~1,980엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">카드·IC·QR·현금 가능</span></div></div>
+        <p class="tagline">ちいかわ 라멘집 재현 · LivePocket 무료 정리권 필요 (2027-01-31 종료)</p>
+        <p class="desc">만화 &#x27;ちいかわ&#x27;에 나오는 라멘집 &#x27;郎&#x27;을 그대로 옮긴 체험형 라멘집. 미니(ちいかわ 1,540엔)·소(하치와레 1,760엔)·대(우사기 1,980엔) 세 가지 사이즈로 1인 1그릇 주문이에요. LivePocket의 무료 대기열 정리권(선착순, 방문 2일 전 23:59 마감)이 사실상 필요하고, 정리권이 다 나가면 당일 입장은 어려워요. 이 지점은 2027-01-31(일)에 문을 닫아요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">라멘 부타 미니 1,540엔 / 소 1,760엔 / 대 1,980엔</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">LivePocket 무료 정리권 예약 필요</span><span class="tip-chip">1인 1그릇 주문</span><span class="tip-chip">2027-01-31 종료</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3+%E8%B1%9A+%E6%B8%8B%E8%B0%B7PARCO" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-local slot-s4" data-n="13" data-slot="s4" data-style="local" data-short="마루고" data-slot-label="1/6 점심 · 아키하바라" data-style-short="노포">
+      <div class="card-media">
+        <img src="./img/food_13_marugo.jpg" alt="돈까스 丸五 (마루고) (とんかつ 丸五)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-13">
+          <input type="checkbox" class="pick-input" id="pick-13" data-n="13" aria-label="13번 돈까스 丸五 (마루고) 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.13</span>
+        </label>
+        <span class="slot-badge">1/6 점심 · 아키하바라</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">노포·현지인</span>
+        </div>
+        <h3 class="card-title">돈까스 丸五 (마루고) <span class="jp">とんかつ 丸五</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">아키하바라역 전기街口 도보 4분 (外神田1-8-14)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/6(수) 11:30~15:00 (L.O. 14:00) / 17:00~21:00 (L.O. 20:00) · 월·화 휴무</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">1,950~2,400엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">현금만</span></div></div>
+        <p class="tagline">とんかつ 百名店 2026 · 저온으로 천천히 튀긴 두툼한 돈까스 노포</p>
+        <p class="desc">1975년 문을 연 아키하바라 전기街의 대표 돈까스집으로, とんかつ 百名店 2026에 뽑혔어요. 140℃ 저온 기름에 천천히 튀긴 돈까스는 옅은 튀김옷 속에 육즙이 살아 있고, 채 썬 양배추와 붉은 된장국이 곁들여요. 월·화요일이 휴무라 1/6(수)이 이번 여행의 기회예요. 전석 금연, 예약 불가, 현금만.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">특로스카츠 2,200엔(+세트 450엔) / 로스카츠 정식 1,950엔 / 히레카츠 정식 2,200엔</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">현금만</span><span class="tip-chip">월·화 휴무 → 수요일 영업</span><span class="tip-chip">오픈 전 줄서기 추천</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4+%E4%B8%B8%E4%BA%94+%E7%A7%8B%E8%91%89%E5%8E%9F" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-local slot-s4" data-n="14" data-slot="s4" data-style="local" data-short="후쿠요시" data-slot-label="1/6 점심 · 아키하바라" data-style-short="노포">
+      <div class="card-media">
+        <img src="./img/food_14_fukuyoshi.jpg" alt="돈까스 福与志 (후쿠요시) (とんかつ 福与志)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-14">
+          <input type="checkbox" class="pick-input" id="pick-14" data-n="14" aria-label="14번 돈까스 福与志 (후쿠요시) 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.14</span>
+        </label>
+        <span class="slot-badge">1/6 점심 · 아키하바라</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">노포·현지인</span>
+        </div>
+        <h3 class="card-title">돈까스 福与志 (후쿠요시) <span class="jp">とんかつ 福与志</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">아키하바라역 쇼와도리 출구 도보 4분 (神田和泉町1-2-27)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/6(수) 11:00~14:00 (점심만) · 월·일·공휴일 휴무</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">~1,000엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">현금만 (카드·IC·QR 불가)</span></div></div>
+        <p class="tagline">40년 부부 운영 路地裏 명가 · 진한 카츠카레 1,000엔</p>
+        <p class="desc">부부가 40년 넘게 이어 온 골목 속 とんかつ집. 주문 받고 튀긴 돈까스에 진하고 매콤한 유럽풍 카레를 붓는 &#x27;카츠카레(1,000엔)&#x27;가 1번 메뉴로, 미소시루가 함께 나와요. 돈카츠 정식 850엔·카츠동 900엔으로 가성비도 좋고요. 15석 작은 가게이고 오후 2시에 닫으니 점심은 조금 일찍 가세요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">카츠카레 1,000엔 / 돈카츠 정식 850엔 / 카츠동 900엔</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">현금만</span><span class="tip-chip">14:00 마감(점심만)</span><span class="tip-chip">월·일·공휴일 휴무</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4+%E7%A6%8F%E4%B8%8E%E5%BF%97+%E7%A7%8B%E8%91%89%E5%8E%9F" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-tour slot-s4" data-n="15" data-slot="s4" data-style="tour" data-short="규카츠 모토무라" data-slot-label="1/6 점심 · 아키하바라" data-style-short="관광">
+      <div class="card-media">
+        <img src="./img/food_15_motomura.jpg" alt="규카츠 もと村 秋葉原점 (牛かつ もと村 秋葉原店)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-15">
+          <input type="checkbox" class="pick-input" id="pick-15" data-n="15" aria-label="15번 규카츠 もと村 秋葉原점 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.15</span>
+        </label>
+        <span class="slot-badge">1/6 점심 · 아키하바라</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">관광·유명</span>
+        </div>
+        <h3 class="card-title">규카츠 もと村 秋葉原점 <span class="jp">牛かつ もと村 秋葉原店</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">아키하바라역 도보 2분 (外神田1-15-18 奥山ビル B1F)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/6(수) 11:00~22:00 (L.O. 21:30) · 연중무휴</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">2,000~3,000엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">카드·전자머니·QR 가능</span></div></div>
+        <p class="tagline">미디엄레어 규카츠를 돌판에 직접 구워 먹는 대표 인기점</p>
+        <p class="desc">얇은 튀김옷의 미디엄레어 소고기 카츠를 각자 돌판에 올려 먹는 스타일. 밥 리필 1회 무료이고, 소스·와사비·암염으로 맛을 바꿔 가며 먹어요. 관광객이 많은 인기점이라 점심 피크에는 줄이 생겨요. 라디오회관·슈퍼포테이토를 보는 동선에서 가까워요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">규카츠 정식(1조각) 1,500엔~ / 4조각·6조각 세트</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">카드·IC·QR 가능</span><span class="tip-chip">연중무휴</span><span class="tip-chip">점심 피크 웨이팅</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%89%9B%E3%81%8B%E3%81%A4+%E3%82%82%E3%81%A8%E6%9D%91+%E7%A7%8B%E8%91%89%E5%8E%9F%E5%BA%97" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-tour slot-s4" data-n="16" data-slot="s4" data-style="tour" data-short="니쿠노 만세" data-slot-label="1/6 점심 · 아키하바라" data-style-short="관광">
+      <div class="card-media">
+        <img src="./img/food_16_mansei.jpg" alt="고기 명가 万世 (AKIBA PLACE 3F) (肉の万世 アキバプレイス店)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-16">
+          <input type="checkbox" class="pick-input" id="pick-16" data-n="16" aria-label="16번 고기 명가 万世 (AKIBA PLACE 3F) 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.16</span>
+        </label>
+        <span class="slot-badge">1/6 점심 · 아키하바라</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">관광·유명</span>
+        </div>
+        <h3 class="card-title">고기 명가 万世 (AKIBA PLACE 3F) <span class="jp">肉の万世 アキバプレイス店</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">AKIBA PLACE 3F (外神田3-15-1) · 아키하바라역 도보 6분 / 스에히로초역 2분</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/6(수) 11:00~22:30 (L.O. 22:00) · 연중무휴 (런치 16:00까지)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">2,000~4,000엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">카드·QR 가능</span></div></div>
+        <p class="tagline">아키하바라의 고기 명가 · 150석 넉넉한 대형 스테이크하우스</p>
+        <p class="desc">아키하바라 고기 명가 &#x27;만세&#x27;가 2024년 AKIBA PLACE 3층으로 옮겨 연 대형 스테이크하우스. 150석에 개인실도 있어 사람 많은 아키하바라에서도 비교적 줄 걱정이 덜해요. 함바그·스테이크 외에 만세 명물 &#x27;만카츠 산도&#x27;와 나폴리탄, 어린이 런치가 있어 가족 점심에 좋아요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">함바그&amp;나폴리탄 2,434엔 / 잘린 스테이크&amp;함바그 3,180엔 / 어린이 런치 1,080엔</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">카드·QR 가능</span><span class="tip-chip">전석 금연·150석</span><span class="tip-chip">예약 가능</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%82%89%E3%81%AE%E4%B8%87%E4%B8%96+%E3%82%A2%E3%82%AD%E3%83%90%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%E5%BA%97" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-local slot-s5" data-n="17" data-slot="s5" data-style="local" data-short="번가이치" data-slot-label="1/6 저녁 · 도쿄역" data-style-short="노포">
+      <div class="card-media">
+        <img src="./img/food_17_bangaichi.jpg" alt="旭川라멘 番外地 八重洲北口점 (旭川ラーメン 番外地 八重洲北口店)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-17">
+          <input type="checkbox" class="pick-input" id="pick-17" data-n="17" aria-label="17번 旭川라멘 番外地 八重洲北口점 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.17</span>
+        </label>
+        <span class="slot-badge">1/6 저녁 · 도쿄역</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">노포·현지인</span>
+        </div>
+        <h3 class="card-title">旭川라멘 番外地 八重洲北口점 <span class="jp">旭川ラーメン 番外地 八重洲北口店</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">도쿄역 지하 八重洲地下街 北1호 (도쿄역 도보 1~2분)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/6(수) 10:30~22:30 · 연중무휴 (연말연시 제외)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">~1,000엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">카드·전자머니 불가 · 현금/PayPay·au PAY</span></div></div>
+        <p class="tagline">1968년 창업 · 야에치카의 旭川미소라멘 노포</p>
+        <p class="desc">1968년 문을 연 도쿄역 八重洲地下街의 60년 단골 旭川라멘집. 생선·돼지뼈·닭뼈·야채를 합친 두터운 W스프에 발효가 낮은 잔물결 면발이 특징이에요. 대표는 미소라멘(870엔)·쇼유라멘(850엔). 전석 금연, 아이 동반 OK, 좌석 18석이에요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">미소라멘 870엔 / 쇼유라멘 850엔 / 염라멘 850엔</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">카드 불가(현금·PayPay)</span><span class="tip-chip">전석 금연</span><span class="tip-chip">八重洲地下街 안</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%97%AD%E5%B7%9D%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3+%E7%95%AA%E5%A4%96%E5%9C%B0+%E5%85%AB%E9%87%8D%E6%B4%B2%E5%8C%97%E5%8F%A3%E5%BA%97" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-local slot-s5" data-n="18" data-slot="s5" data-style="local" data-short="사누키멘교" data-slot-label="1/6 저녁 · 도쿄역" data-style-short="노포">
+      <div class="card-media">
+        <img src="./img/food_18_sanuki.jpg" alt="사누키멘교 東京駅 (사누키 우동) (香川 さぬき麺業 東京駅)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-18">
+          <input type="checkbox" class="pick-input" id="pick-18" data-n="18" aria-label="18번 사누키멘교 東京駅 (사누키 우동) 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.18</span>
+        </label>
+        <span class="slot-badge">1/6 저녁 · 도쿄역</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">노포·현지인</span>
+        </div>
+        <h3 class="card-title">사누키멘교 東京駅 (사누키 우동) <span class="jp">香川 さぬき麺業 東京駅</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">도쿄역 一番街 B1F にっぽん、グルメ街道 (도쿄역 도보 1분)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/6(수) 10:00~22:30 (L.O. 22:00) · 연중무휴</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">1,000~1,500엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">카드·IC·QR 가능</span></div></div>
+        <p class="tagline">1926년 &#x27;카가와야&#x27;에서 이어진 3대 100년 · 손반죽 사누키 우동</p>
+        <p class="desc">1926년(다이쇼 15년) 창업한 &#x27;가가와야&#x27;에서 3대 100년 이어지는 사누키 우동집의 도쿄역점. 사람이 손으로 밟아 뻗어 내는 전통 방식 그대로의 쫄깃한 면이 자랑이에요. 차가운 자루·따뜻한 가케·부딪케 모두 가능하고, 59석이 넉넉해 캐릭터 스트리트와 같은 층에서 아이와 편하게 먹기 좋아요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">부딪케 세트 1,470엔 / 자루우동 / 가케우동 / 올리브 토리텐</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">카드·IC·QR 가능</span><span class="tip-chip">연중무휴</span><span class="tip-chip">도쿄 캐릭터 스트리트와 같은 B1F</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%A6%99%E5%B7%9D+%E3%81%95%E3%81%AC%E3%81%8D%E9%BA%BA%E6%A5%AD+%E6%9D%B1%E4%BA%AC%E9%A7%85" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-tour slot-s5" data-n="19" data-slot="s5" data-style="tour" data-short="이카루가" data-slot-label="1/6 저녁 · 도쿄역" data-style-short="관광">
+      <div class="card-media">
+        <img src="./img/food_19_ikaruga.jpg" alt="東京駅 斑鳩 (이카루가) (東京駅 斑鳩)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-19">
+          <input type="checkbox" class="pick-input" id="pick-19" data-n="19" aria-label="19번 東京駅 斑鳩 (이카루가) 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.19</span>
+        </label>
+        <span class="slot-badge">1/6 저녁 · 도쿄역</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">관광·유명</span>
+        </div>
+        <h3 class="card-title">東京駅 斑鳩 (이카루가) <span class="jp">東京駅 斑鳩</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">도쿄역 一番街 B1F 東京ラーメンストリート (八重洲중앙개찰 도보 1분)</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/6(수) 10:00~23:00 (L.O. 22:30) · 연중무휴</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">1,000~1,500엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">카드 불가 · 현금/교통계 IC</span></div></div>
+        <p class="tagline">도쿄 라멘 스트리트의 간판 · 돈코츠×어개의 깊은 W스프</p>
+        <p class="desc">도쿄 라멘 스트리트에서 개점 전부터 줄이 서는 대표 점. 돼지뼈·닭과 가쓰오·곤부의 진한 W스프에 촉촉한 중세면이 어울리는 &#x27;농후 도쿄역 라멘(1,250엔)&#x27;이 1번 메뉴예요. 식권을 먼저 사서 줄을 서는 방식이고, 24석 전석 금연이에요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">농후 도쿄역 라멘 1,250엔 / 농후 라멘 950엔</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">카드 불가(현금·交通系IC)</span><span class="tip-chip">연중무휴</span><span class="tip-chip">식권 먼저 구매</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%A7%85+%E6%96%91%E9%B3%A9" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="card sty-tour slot-s5" data-n="20" data-slot="s5" data-style="tour" data-short="리쿠린샤" data-slot-label="1/6 저녁 · 도쿄역" data-style-short="관광">
+      <div class="card-media">
+        <img src="./img/food_20_rokurinsha.jpg" alt="六厘舎 東京駅 (리쿠린샤) (六厘舎 東京駅東京ラーメンストリート店)" width="640" height="480" loading="lazy" decoding="async">
+        <label class="pick" for="pick-20">
+          <input type="checkbox" class="pick-input" id="pick-20" data-n="20" aria-label="20번 六厘舎 東京駅 (리쿠린샤) 선택">
+          <span class="pick-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="pick-num">NO.20</span>
+        </label>
+        <span class="slot-badge">1/6 저녁 · 도쿄역</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <span class="style-pill">관광·유명</span>
+        </div>
+        <h3 class="card-title">六厘舎 東京駅 (리쿠린샤) <span class="jp">六厘舎 東京駅東京ラーメンストリート店</span></h3>
+        <div class="card-meta"><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-k">위치</span><span class="meta-v">도쿄역 一番街 B1F 東京ラーメンストリート</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="meta-k">영업</span><span class="meta-v">1/6(수) 7:30~9:45 (L.O. 9:30) / 10:00~23:00 (L.O. 22:30) · 연중무휴</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M12 12v8"/><path d="M7 13h10"/><path d="M7 17h10"/></svg></span><span class="meta-k">예산</span><span class="meta-v">1,000~1,500엔</span></div><div class="meta-row"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="meta-k">결제</span><span class="meta-v">카드 불가 · 현금/교통계 IC</span></div></div>
+        <p class="tagline">라멘 TOKYO 百名店 2026 · 진한 츠케멘의 대명사</p>
+        <p class="desc">진한 돼지뼈·어개 츠케다레에 굵고 탄력 있는 극태면을 찍어 먹는 츠케멘의 대표 격. 라멘 TOKYO 百名店 2026에 들었고, 늘 30분 이상 줄이 서요. &#x27;특제 츠케멘(1,250엔)&#x27;이 추천이고 식권을 산 뒤 줄을 서요. 식사 후에는 스프를 육수로 희석해 마무리해요.</p>
+        <div class="rec-block"><span class="rec-label">대표 메뉴</span><span class="rec-text">특제 츠케멘 1,250엔 / 츠케멘 950엔 / 중화소바</span></div>
+        <div class="tip-block"><div class="block-label">체크 포인트</div><div class="tip-chips"><span class="tip-chip">카드 불가(현금·교통계 IC)</span><span class="tip-chip">연중무휴</span><span class="tip-chip">대기 30분 이상 각오</span></div></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%85%AD%E5%8E%98%E8%88%8E+%E6%9D%B1%E4%BA%AC%E9%A7%85%E6%9D%B1%E4%BA%AC%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>구글 지도에서 열기</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+  </div>
+  <div class="empty" id="empty">해당하는 곳이 없어요.</div>
+</main>
+
+<footer>
+  <a href="#" class="top">↑ 맨 위로</a><br>
+  영업시간·휴무·결제 방법은 2026-12-20 기준 공식 사이트·예약 사이트에서 확인한 값이에요. 1/5 해리포터 스튜디오 운영시간과 연말연시 휴무는 방문 전 공식 채널에서 꼭 확인하세요.<br>
+  도쿄 맛집 20곳 선택 가이드 · 2026
+</footer>
+
+<div class="selbar" id="selBar" role="region" aria-label="선택한 맛집 작업 바" hidden>
+  <div class="selbar-inner">
+    <div class="selbar-top">
+      <span class="selbar-count">선택 <b id="selCount">0</b>곳</span>
+      <button type="button" class="sel-reset" id="selReset" aria-label="선택 초기화">초기화</button>
+    </div>
+    <div class="selbar-actions">
+      <button type="button" class="sel-btn sel-share" id="selShare">💬 카톡으로 보내기</button>
+      <button type="button" class="sel-btn sel-copy" id="selCopy">선택 완료 · 공유 링크 복사</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var STORE_KEY = 'tokyoFoodSel_v1';
+  var BASE_URL = 'https://dhktjj.github.io/tokyo/food/';
+  var TOTAL = 20;
+  var slotTabs = Array.prototype.slice.call(document.querySelectorAll('.tab[data-slot-filter]'));
+  var styleChips = Array.prototype.slice.call(document.querySelectorAll('.style-chip[data-style-filter]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var countEl = document.getElementById('resultCount');
+  var emptyEl = document.getElementById('empty');
+  var barEl = document.querySelector('.bar');
+  var heroEl = document.querySelector('.hero');
+  var slotLabels = { all: '전체', s1: '1/4 저녁·이케부쿠로', s2: '1/5 점심·해리포터', s3: '1/5 저녁·시부야', s4: '1/6 점심·아키하바라', s5: '1/6 저녁·도쿄역' };
+  var styleLabels = { all: '전체', local: '노포·현지인', tour: '관광·유명' };
+  var inputs = {};
+  cards.forEach(function (c) {
+    var inp = c.querySelector('.pick-input');
+    if (inp) inputs[inp.getAttribute('data-n')] = inp;
+  });
+  var sharedBar = document.getElementById('sharedBar');
+  var sharedCount = document.getElementById('sharedCount');
+  var sharedAll = document.getElementById('sharedAll');
+  var selBar = document.getElementById('selBar');
+  var selCount = document.getElementById('selCount');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  var selected = {};
+  var activeSlot = 'all';
+  var activeStyle = 'all';
+  var onlySelected = false;
+
+  function numbers() {
+    var out = [];
+    Object.keys(selected).forEach(function (k) {
+      if (selected[k]) out.push(Number(k));
+    });
+    out.sort(function (a, b) { return a - b; });
+    return out;
+  }
+
+  function getSelParam() {
+    try {
+      return new URLSearchParams(window.location.search).get('sel');
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function load() {
+    selected = {};
+    var list = null;
+    var param = getSelParam();
+    if (param !== null) {
+      list = param.split(',').map(function (s) { return parseInt(s, 10); });
+    } else {
+      try {
+        var raw = localStorage.getItem(STORE_KEY);
+        if (raw) list = JSON.parse(raw);
+      } catch (e) { list = null; }
+    }
+    if (list && list.length) {
+      list.forEach(function (n) {
+        n = Number(n);
+        if (inputs[String(n)]) selected[n] = true;
+      });
+    }
+    /* 공유 링크(?sel=...)로 들어오면 공유받은 선택만 보기가 기본으로 켜짐. 일반 주소는 전체 보기. */
+    onlySelected = (param !== null) && numbers().length > 0;
+  }
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(numbers())); } catch (e) {}
+  }
+
+  function clearSelParam() {
+    try {
+      var url = new URL(window.location.href);
+      if (url.searchParams.has('sel')) {
+        url.searchParams.delete('sel');
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    } catch (e) {}
+  }
+
+  function applyView(restartAnim) {
+    var shown = 0;
+    cards.forEach(function (c) {
+      var n = c.getAttribute('data-n');
+      var slotOk = (activeSlot === 'all' || c.getAttribute('data-slot') === activeSlot);
+      var styleOk = (activeStyle === 'all' || c.getAttribute('data-style') === activeStyle);
+      var selOk = (!onlySelected || !!selected[n]);
+      var ok = slotOk && styleOk && selOk;
+      var wasHidden = c.classList.contains('hidden');
+      c.classList.toggle('hidden', !ok);
+      if (ok) {
+        shown++;
+        if (restartAnim && wasHidden) {
+          c.style.animation = 'none';
+          c.offsetHeight;
+          c.style.animation = '';
+        }
+      }
+    });
+    slotTabs.forEach(function (t) {
+      t.setAttribute('aria-selected', t.getAttribute('data-slot-filter') === activeSlot ? 'true' : 'false');
+    });
+    styleChips.forEach(function (t) {
+      t.setAttribute('aria-pressed', t.getAttribute('data-style-filter') === activeStyle ? 'true' : 'false');
+    });
+    var scopeParts = [];
+    if (onlySelected) scopeParts.push('공유받은 선택 중');
+    if (activeSlot !== 'all') scopeParts.push(slotLabels[activeSlot]);
+    if (activeStyle !== 'all') scopeParts.push(styleLabels[activeStyle]);
+    var scope = scopeParts.length ? scopeParts.join(' · ') + ' ' + shown + '곳' : '전체 ' + TOTAL + '곳';
+    countEl.innerHTML = '<b>' + scope + '</b>을 보여드려요';
+    emptyEl.style.display = shown ? 'none' : 'block';
+  }
+
+  function applyToUI() {
+    var ns = numbers();
+    if (onlySelected && !ns.length) onlySelected = false;
+    Object.keys(inputs).forEach(function (n) {
+      var on = !!selected[n];
+      inputs[n].checked = on;
+      var card = inputs[n].closest ? inputs[n].closest('.card') : null;
+      if (card) card.classList.toggle('selected', on);
+    });
+    selCount.textContent = String(ns.length);
+    sharedCount.textContent = String(ns.length);
+    sharedBar.hidden = !onlySelected;
+    if (ns.length) {
+      selBar.hidden = false;
+      document.body.classList.add('sel-on');
+    } else {
+      selBar.hidden = true;
+      document.body.classList.remove('sel-on');
+    }
+    applyView(true);
+  }
+
+  function scrollToBar() {
+    if (window.scrollY > heroEl.offsetHeight) {
+      window.scrollTo({ top: barEl.offsetTop, behavior: 'smooth' });
+    }
+  }
+
+  /* 체크박스로 선택을 바꿀 때는 주소창을 건드리지 않는다 (URL의 ?sel= 로 보기 모드가 강제 전환되지 않도록).
+     공유용 ?sel= 주소는 카톡 공유/복사 버튼에서 selLink()로 만든다. */
+  function setSelected(n, on) {
+    if (on) selected[n] = true; else delete selected[n];
+    save();
+    applyToUI();
+  }
+
+  Object.keys(inputs).forEach(function (n) {
+    inputs[n].addEventListener('change', function () {
+      setSelected(Number(n), inputs[n].checked);
+    });
+  });
+
+  slotTabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      activeSlot = t.getAttribute('data-slot-filter');
+      applyView(true);
+      scrollToBar();
+    });
+  });
+
+  styleChips.forEach(function (t) {
+    t.addEventListener('click', function () {
+      activeStyle = t.getAttribute('data-style-filter');
+      applyView(true);
+      scrollToBar();
+    });
+  });
+
+  sharedAll.addEventListener('click', function () {
+    onlySelected = false;
+    activeSlot = 'all';
+    activeStyle = 'all';
+    clearSelParam();
+    applyToUI();
+    scrollToBar();
+  });
+
+  function selLink(ns) {
+    return BASE_URL + '?sel=' + ns.join(',');
+  }
+
+  function buildText() {
+    var ns = numbers();
+    var lines = ['[도쿄 맛집 후보 선택 ' + ns.length + '곳]'];
+    ns.forEach(function (n) {
+      var card = inputs[n].closest('.card');
+      var slot = card.getAttribute('data-slot-label');
+      var shortName = card.getAttribute('data-short');
+      var shortStyle = card.getAttribute('data-style-short');
+      lines.push(slot + ': #' + n + ' ' + shortName + ' (' + shortStyle + ')');
+    });
+    lines.push('');
+    lines.push(selLink(ns));
+    return lines.join(String.fromCharCode(10));
+  }
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.fontSize = '16px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject(new Error('copy failed'));
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return legacyCopy(text);
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 2600);
+  }
+
+  function copySelected() {
+    var ns = numbers();
+    if (!ns.length) return;
+    copyText(buildText()).then(function () {
+      showToast('복사 완료! 선택한 맛집과 공유 링크가 담겼어요');
+    }).catch(function () {
+      showToast('복사에 실패했어요. 길게 눌러 직접 복사해 주세요');
+    });
+  }
+
+  function shareSelected() {
+    var ns = numbers();
+    if (!ns.length) return;
+    var text = buildText();
+    var url = selLink(ns);
+    var title = '도쿄 맛집 후보 선택 ' + ns.length + '곳';
+    if (navigator.share) {
+      try {
+        navigator.share({ title: title, text: text, url: url }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyText(text).then(function () {
+            showToast('공유를 열 수 없어 복사했어요. 카톡에 붙여넣기 하세요');
+          }).catch(function () {
+            showToast('공유를 열 수 없어요. 선택 완료 · 공유 링크 복사를 눌러 주세요');
+          });
+        });
+        return;
+      } catch (e) {}
+    }
+    copyText(text).then(function () {
+      showToast('복사 완료! 카톡에 붙여넣기 하세요');
+    }).catch(function () {
+      showToast('복사에 실패했어요. 길게 눌러 직접 복사해 주세요');
+    });
+  }
+
+  function resetAll() {
+    selected = {};
+    onlySelected = false;
+    save();
+    clearSelParam();
+    applyToUI();
+    showToast('선택을 초기화했어요');
+  }
+
+  document.getElementById('selShare').addEventListener('click', shareSelected);
+  document.getElementById('selCopy').addEventListener('click', copySelected);
+  document.getElementById('selReset').addEventListener('click', resetAll);
+
+  load();
+  save();
+  applyToUI();
+})();
+</script>
+</body>
+</html>
